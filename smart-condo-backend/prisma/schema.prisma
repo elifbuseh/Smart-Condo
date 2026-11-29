@@ -1,0 +1,245 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- ENUMLAR (Sabit Değerler) ---
+enum Role {
+  ADMIN
+  MANAGER
+  LANDLORD
+  TENANT
+  STAFF
+  APPLICANT
+}
+
+enum Status {
+  ACTIVE
+  PENDING
+  BANNED
+  MOVED_OUT
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  EMERGENCY
+}
+
+enum TicketStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum PaymentStatus {
+  PAID
+  PENDING
+  IN_REVIEW    // <--- YENİ EKLENEN DURUM (Onay Bekliyor)
+  OVERDUE
+  PARTIAL
+}
+
+// YENİ EKLENEN ENUM
+enum PollStatus {
+  DRAFT
+  ACTIVE
+  CLOSED
+}
+
+// --- MODELLER (Tablolar) ---
+
+model Unit {
+  id          Int      @id @default(autoincrement())
+  blockName   String
+  unitNumber  String
+  floorNumber Int?
+  createdAt   DateTime @default(now())
+  
+  // İlişkiler
+  users       User[]
+  payments    Payment[]
+  tickets     Ticket[]
+
+  @@unique([blockName, unitNumber]) // Aynı blokta aynı numara olamaz
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  fullName      String
+  email         String   @unique
+  passwordHash  String
+  phoneNumber   String?
+  avatarUrl     String?
+  role          Role     @default(TENANT)
+  status        Status   @default(PENDING)
+  lastLogin     DateTime?
+  
+  // Şifre sıfırlama için gerekli alanlar
+  resetToken    String?   
+  resetTokenExp DateTime? 
+
+  createdAt     DateTime @default(now())
+
+  // İlişkiler
+  unitId        Int?
+  unit          Unit?    @relation(fields: [unitId], references: [id])
+  
+  ticketsCreated Ticket[]      @relation("CreatedTickets")
+  ticketsAssigned Ticket[]     @relation("AssignedTickets")
+  payments        Payment[]
+  expenses        Expense[]
+  notifications   Notification[]
+  ticketLogs      TicketLog[]
+  votes          Vote[]        // Kullanıcının kullandığı oylar
+}
+
+model Ticket {
+  id          Int            @id @default(autoincrement())
+  title       String
+  description String
+  category    String
+  priority    TicketPriority @default(LOW)
+  status      TicketStatus   @default(NEW)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  // İlişkiler
+  userId      Int
+  user        User     @relation("CreatedTickets", fields: [userId], references: [id])
+  unitId      Int?
+  unit        Unit?    @relation(fields: [unitId], references: [id])
+  assignedTo  Int?
+  assignee    User?    @relation("AssignedTickets", fields: [assignedTo], references: [id])
+  
+  logs        TicketLog[]
+  photos      TicketPhoto[]
+}
+
+model TicketLog {
+  id         Int      @id @default(autoincrement())
+  actionText String
+  isInternal Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  ticketId   Int
+  ticket     Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  userId     Int?
+  user       User?    @relation(fields: [userId], references: [id])
+}
+
+model TicketPhoto {
+  id         Int      @id @default(autoincrement())
+  photoUrl   String
+  uploadedAt DateTime @default(now())
+
+  ticketId   Int
+  ticket     Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model Payment {
+  id          Int           @id @default(autoincrement())
+  amount      Decimal       @db.Decimal(10, 2)
+  dueDate     DateTime
+  paymentDate DateTime?
+  status      PaymentStatus @default(PENDING)
+  receiptUrl  String?
+  notes       String?
+  description String?       // Gelir detayları (aidat vs.) için eklendi
+  createdAt   DateTime      @default(now())
+
+  userId      Int?
+  user        User?         @relation(fields: [userId], references: [id])
+  unitId      Int?
+  unit        Unit?         @relation(fields: [unitId], references: [id])
+}
+
+model Expense {
+  id          Int      @id @default(autoincrement())
+  category    String
+  description String
+  amount      Decimal  @db.Decimal(10, 2)
+  expenseDate DateTime
+  receiptUrl  String?
+  createdAt   DateTime @default(now())
+
+  createdBy   Int?
+  user        User?    @relation(fields: [createdBy], references: [id])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  type      String   @default("info")
+  createdAt DateTime @default(now())
+
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// --- YENİ EKLENEN MODELLER (Voting) ---
+
+model Poll {
+  id          Int        @id @default(autoincrement())
+  title       String
+  description String
+  endDate     String?    // Örn: "2023-10-30"
+  quorum      Int        @default(50)
+  status      PollStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  votes       Vote[]
+}
+
+model Vote {
+  id        Int      @id @default(autoincrement())
+  choice    String   // 'yes' veya 'no'
+  createdAt DateTime @default(now())
+
+  pollId    Int
+  poll      Poll     @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, userId]) // Bir kullanıcı bir ankete sadece 1 kez oy verebilir
+}
+
+// --- GÜNCELLENEN MODEL (Meetings & Events) ---
+
+model Meeting {
+  id        Int      @id @default(autoincrement())
+  title     String
+  date      String   // Basitlik için YYYY-MM-DD formatında string
+  time      String   // HH:mm
+  type      String   @default("general") // general, private, mandatory, committee
+  role      String   @default("All Residents")
+  status    String   @default("UPCOMING") // <--- YENİ EKLENDİ (UPCOMING / COMPLETED)
+  // linkPoll alanı başarıyla silindi!
+  createdAt DateTime @default(now())
+}
+
+// --- YENİ EKLENEN MODEL (Settings / Configuration) ---
+
+model SiteSettings {
+  id              Int      @id @default(1) // Her zaman 1 numaralı id'yi kullanacağız
+  monthlyDue      Float    @default(450.0)
+  lateFee         Float    @default(2.5)
+  gracePeriod     Int      @default(5)
+  siteName        String   @default("Smart Condo Luxury Residences")
+  fiscalYear      String   @default("2024-01-01")
+  address         String   @default("1245 Palm Avenue, Beverly Hills, CA 90210")
+  debtReminders   Boolean  @default(true)
+  announcements   Boolean  @default(true)
+  rbacMatrix      Json?    // Rol bazlı izinleri esnek bir JSON formatında saklarız
+  updatedAt       DateTime @updatedAt
+}

@@ -1,0 +1,238 @@
+/* src/MaintenanceAdmin.css */
+
+/* --- GENERAL LAYOUT --- */
+.maintenance-admin-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.admin-page-header h2 { font-size: 1.8rem; margin: 0; color: #1e293b; font-weight: 700; }
+.admin-page-header p { margin: 4px 0 0; color: #64748b; }
+
+.header-actions-right { display: flex; gap: 12px; }
+
+.btn-filter {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.split-view {
+    display: flex;
+    gap: 24px;
+    flex: 1;
+    overflow: hidden; /* Sayfa taşmasını engeller */
+}
+
+/* --- LEFT PANEL: TICKET LIST --- */
+.ticket-list-panel {
+    flex: 2;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tabs-row {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 20px;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tab-link.active { color: #1a73e8; border-bottom-color: #1a73e8; }
+
+.count-badge {
+    background: #eff6ff;
+    color: #1a73e8;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.table-scroll-container {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.ticket-table { width: 100%; border-collapse: collapse; }
+.ticket-table th {
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 0.7rem;
+    color: #1e293b;
+    font-weight: 800;
+    text-transform: uppercase;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky; /* Başlık sabit kalsın */
+    top: 0;
+    z-index: 10;
+}
+.ticket-table td { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.ticket-table tr:hover { background-color: #f8fafc; cursor: pointer; }
+.ticket-table tr.selected-row { background-color: #eff6ff; }
+
+.res-cell { display: flex; align-items: center; gap: 10px; color: #1e293b; }
+.res-cell img { width: 32px; height: 32px; border-radius: 50%; }
+.unit-text { color: #1a73e8; font-weight: 500; }
+.cat-cell { display: flex; align-items: center; gap: 8px; color: #475569; font-weight: 500; font-size: 0.9rem; }
+.cat-cell i { color: #64748b; }
+
+.prio-badge { padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+.prio-badge.high { background: #fee2e2; color: #ef4444; }
+.prio-badge.emergency { background: #ffedd5; color: #c2410c; }
+.prio-badge.low { background: #f1f5f9; color: #64748b; }
+.prio-badge.medium { background: #fef3c7; color: #d97706; }
+
+.status-tag { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.status-tag.new { background: #eff6ff; color: #1a73e8; }
+.status-tag.in-progress { background: #fff7ed; color: #d97706; }
+.status-tag.resolved { background: #f0fdf4; color: #16a34a; }
+
+.view-link { background: none; border: none; color: #1a73e8; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+
+/* --- RIGHT PANEL: TICKET DETAILS --- */
+.ticket-detail-panel {
+    flex: 1;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%; 
+    overflow-y: auto;
+}
+
+.detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.ticket-id-label { color: #1a73e8; font-weight: 700; font-size: 0.75rem; display: block; margin-bottom: 4px; }
+.detail-header h3 { margin: 0 0 4px 0; font-size: 1.2rem; color: #1e293b; }
+.report-time { color: #64748b; font-size: 0.8rem; }
+.close-btn { background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer; }
+
+.detail-actions { display: flex; gap: 10px; margin-bottom: 24px; }
+.assign-btn { flex: 1; background: #1a73e8; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;}
+.more-btn { width: 40px; background: #f1f5f9; border: none; border-radius: 6px; cursor: pointer; color: #475569; position: relative; }
+
+/* Dropdown Menu (Ticket Actions) */
+.menu-container { position: relative; }
+.dropdown-menu-ticket {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 180px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 50;
+    padding: 6px;
+    margin-top: 5px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 0.85rem;
+    color: #475569;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.menu-item:hover { background-color: #f1f5f9; color: #1e293b; }
+.menu-item i { width: 16px; text-align: center; font-size: 0.9rem; color: #64748b; }
+.menu-item.delete { color: #ef4444; }
+.menu-item.delete i { color: #ef4444; }
+.menu-item.delete:hover { background-color: #fee2e2; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 4px 0; }
+
+
+.detail-body { display: flex; flex-direction: column; gap: 24px; }
+.section-label { display: block; font-size: 0.7rem; font-weight: 800; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.desc-text { color: #334155; font-size: 0.95rem; line-height: 1.5; background: #f8fafc; padding: 12px; border-radius: 8px; margin: 0; }
+
+.sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.link-btn { border: none; background: none; font-size: 0.7rem; font-weight: 700; color: #1a73e8; cursor: pointer; }
+
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.photo-item { height: 100px; border-radius: 8px; background-size: cover; background-position: center; cursor: pointer; }
+.no-photo { grid-column: span 2; text-align: center; color: #94a3b8; font-size: 0.8rem; padding: 20px; background: #f8fafc; border-radius: 8px; border: 1px dashed #e2e8f0; }
+
+.update-box { background: #fff; border: 1px solid #e2e8f0; padding: 16px; border-radius: 12px; }
+.status-select { width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; font-size: 0.9rem; }
+.update-box textarea { width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; font-family: 'Inter'; resize: none; }
+.submit-update-btn { width: 100%; background: #0f172a; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.submit-update-btn:hover { background: #1e293b; }
+
+/* Timeline (Activity Log) */
+.activity-log-section { margin-top: 10px; }
+.timeline { position: relative; padding-left: 8px; }
+.log-item { display: flex; gap: 16px; position: relative; padding-bottom: 30px; }
+.log-item:last-child { padding-bottom: 0; }
+.timeline-line { position: absolute; left: 6px; top: 14px; bottom: -10px; width: 2px; background-color: #e2e8f0; z-index: 1; }
+.log-item:last-child .timeline-line { display: none; }
+.log-dot { width: 14px; height: 14px; border-radius: 50%; background-color: #e2e8f0; border: 2px solid white; box-shadow: 0 0 0 2px #fff; z-index: 2; flex-shrink: 0; margin-top: 4px; }
+.log-dot.active { background-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2); }
+.log-content strong { display: block; font-size: 0.9rem; color: #1e293b; margin-bottom: 2px; }
+.log-content small { color: #64748b; font-size: 0.75rem; }
+
+/* --- MODALS CSS --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content { background: white; padding: 24px; border-radius: 12px; width: 500px; max-width: 90%; }
+.modal-content.small { width: 350px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { margin: 0; font-size: 1.2rem; }
+.modal-header button, .close-photo { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b; }
+
+.modal-body label, .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+.modal-select, .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-family: 'Inter'; font-size: 0.95rem;
+}
+.form-row { display: flex; gap: 16px; margin-bottom: 16px; }
+.form-group { margin-bottom: 16px; width: 100%; }
+.modal-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+.btn-modal-action { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; }
+
+/* Photo Modal (GÜNCELLENDİ: Taşmaları engellemek için) */
+.photo-view { width: 800px; max-width: 95%; text-align: center; position: relative; }
+.photo-gallery-large { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.photo-gallery-large img { max-width: 100%; max-height: 70vh; border-radius: 8px; object-fit: contain; }
+.close-photo { position: absolute; top: 15px; right: 15px; background: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }

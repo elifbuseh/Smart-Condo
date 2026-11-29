@@ -1,0 +1,750 @@
+/* ========================================================
+   src/Dashboard.css (ANA STİL DOSYASI 
+    Dashboard.jsx ve alt bileşenleri için)
+      - Tüm Dashboard sayfasının genel stilini içerir
+      - Sidebar, Top Header, Stat Cards, Charts, Lists ve Notification Dropdown gibi tüm bölümleri kapsar
+      - Hem açık hem de karanlık mod stillerini içerir
+
+   ======================================================== */
+
+/* --- Genel Reset & Tipografi --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- YENİ EKLENEN: Dashboard Wrapper (Sonradan eklenen layout hatalarını önler) --- */
+.dashboard-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 10px;
+}
+
+/* --- YENİ EKLENEN: Welcome Banner (Karşılama Alanı) --- */
+.welcome-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(26, 115, 232, 0.08) 0%, rgba(26, 115, 232, 0.02) 100%);
+    padding: 25px 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(26, 115, 232, 0.1);
+    box-shadow: 0 4px 15px rgba(26, 115, 232, 0.03);
+    margin-bottom: 10px;
+}
+
+.welcome-text h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.welcome-text p {
+    color: #64748b;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-quick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.btn-quick i {
+    color: #1a73e8;
+    font-size: 1rem;
+}
+
+.btn-quick:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.1);
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+/* --- YENİ EKLENEN: Kartlar İçin Hover Glow (Parlama) Efekti --- */
+.hover-glow {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.hover-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border-color: #cbd5e1;
+    z-index: 2;
+}
+
+/* Yöneticilere özel ince mavi glow */
+.hover-glow:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 10%;
+    width: 80%;
+    height: 10px;
+    background: linear-gradient(90deg, transparent, rgba(26, 115, 232, 0.4), transparent);
+    filter: blur(10px);
+    z-index: -1;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* --- YENİ EKLENEN: 3 Kolonlu Liste Grid Ayarı --- */
+.lists-grid.three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* --- YENİ EKLENEN: Recent Activity Timeline (Zaman Tüneli) --- */
+.activity-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 10px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 15px;
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    bottom: -10px;
+    width: 2px;
+    background-color: #e2e8f0;
+}
+
+.timeline-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #1a73e8;
+    border-radius: 50%;
+    margin-top: 4px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 0 4px #eff6ff;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-content strong {
+    display: block;
+    color: #1e293b;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.timeline-content p {
+    color: #64748b;
+    font-size: 0.85rem;
+    margin: 0 0 4px 0;
+    line-height: 1.4;
+}
+
+.timeline-content small {
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* --- Mevcut Notification System --- */
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 320px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 1000;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    background: #f8fafc;
+}
+
+.notif-header strong { font-size: 0.9rem; color: #1e293b; }
+.notif-header span { font-size: 0.75rem; color: #1a73e8; cursor: pointer; font-weight: 600; }
+
+.notif-list { max-height: 300px; overflow-y: auto; }
+
+.notif-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.notif-item:hover { background: #f8fafc; }
+.notif-item.unread { background: #eff6ff; border-left: 3px solid #1a73e8; }
+
+.notif-item p { margin: 0 0 4px 0; font-size: 0.85rem; color: #334155; line-height: 1.4; }
+.notif-item small { color: #94a3b8; font-size: 0.75rem; }
+
+.notif-footer {
+    padding: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1a73e8;
+    background: white;
+    cursor: pointer;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* --- Section Title --- */
+.section-title {
+    margin: 0 0 16px 0;
+    font-size: 1.1rem;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+/* --- Clickable Stat Cards --- */
+.stat-card.clickable {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+/* --- General Layout --- */
+.dashboard-layout {
+    display: flex;
+    height: 100vh;
+    background-color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar { 
+    width: 260px; 
+    background-color: #fff; 
+    border-right: 1px solid #f1f5f9; 
+    display: flex; 
+    flex-direction: column; 
+    padding: 24px; 
+    flex-shrink: 0; 
+    transition: background-color 0.3s ease, border-color 0.3s ease; 
+}
+
+.sidebar-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+.brand-logo { width: 40px; height: 40px; background-color: #1a73e8; color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.brand-text h3 { font-size: 1.1rem; font-weight: 700; color: #1e293b; margin: 0; transition: color 0.3s ease; }
+.brand-text span { font-size: 0.8rem; color: #64748b; transition: color 0.3s ease;}
+
+.sidebar-menu { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #64748b; text-decoration: none; font-weight: 500; border-radius: 8px; transition: all 0.2s; font-size: 0.95rem; cursor: pointer; }
+.menu-item:hover, .menu-item.active { background-color: #eff6ff; color: #1a73e8; }
+.menu-item.active { font-weight: 600; }
+.menu-item .badge { margin-left: auto; background-color: #fee2e2; color: #ef4444; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; transition: background-color 0.3s ease; }
+
+.sidebar-footer { display: flex; flex-direction: column; gap: 15px; }
+.add-expense-btn { background-color: #1a73e8; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.2s; }
+.add-expense-btn:hover { background-color: #1557b0; }
+.logout-link { background: none; border: none; color: #94a3b8; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; padding: 10px; font-weight: 500; transition: color 0.2s; }
+.logout-link:hover { color: #ef4444; }
+
+.main-content { flex: 1; padding: 24px 32px; overflow-y: auto; }
+
+.top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+.top-header h2 { font-size: 1.5rem; color: #1e293b; font-weight: 700; transition: color 0.3s ease; }
+.header-actions { display: flex; align-items: center; gap: 20px; }
+
+.search-box { background: white; padding: 10px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px; width: 320px; border: 1px solid #e2e8f0; color: #94a3b8; transition: all 0.3s ease; }
+.search-box input { border: none; outline: none; width: 100%; font-family: 'Inter', sans-serif; color: #1e293b; background: transparent; transition: color 0.3s ease;}
+.search-box input::placeholder { color: #94a3b8; }
+
+.icon-btn { background: white; border: 1px solid #e2e8f0; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s; }
+.icon-btn:hover { background-color: #f8fafc; color: #1e293b; }
+.icon-btn.relative { position: relative; }
+.notify-dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; background-color: #ef4444; border-radius: 50%; border: 1px solid white; transition: border-color 0.3s ease;}
+.icon-btn-small { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;}
+
+.user-profile { display: flex; align-items: center; gap: 12px; background: white; padding: 6px 8px 6px 16px; border-radius: 30px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.3s ease;}
+.user-info { text-align: right; }
+.user-info h4 { margin: 0; font-size: 0.9rem; color: #1e293b; font-weight: 600; transition: color 0.3s ease;}
+.user-info span { font-size: 0.75rem; color: #64748b; transition: color 0.3s ease;}
+.user-avatar { width: 36px; height: 36px; border-radius: 50%; }
+
+/* --- Cards & Grids --- */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+.charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px; }
+.lists-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.stat-card, .chart-card, .list-card { background: white; padding: 24px; border-radius: 16px; border: 1px solid #f1f5f9; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02); transition: all 0.3s ease; }
+.stat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; color: #64748b; font-size: 0.95rem; font-weight: 500; transition: color 0.3s ease;}
+
+.icon-bg { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.3s ease;}
+.icon-bg.blue { background: #eff6ff; color: #1a73e8; }
+.icon-bg.green { background: #f0fdf4; color: #16a34a; }
+.icon-bg.yellow { background: #fefce8; color: #ca8a04; }
+
+.stat-card h3 { font-size: 2rem; margin: 0 0 10px 0; color: #1e293b; font-weight: 700; transition: color 0.3s ease;}
+.trend { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 5px; transition: color 0.3s ease;}
+.trend.positive { color: #16a34a; }
+.trend.negative { color: #ef4444; }
+.trend.neutral { color: #64748b; }
+.trend small { color: #94a3b8; font-weight: 400; transition: color 0.3s ease;}
+
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.card-header.no-margin { margin-bottom: 10px; }
+.card-header h3 { margin: 0; font-size: 1.1rem; color: #1e293b; font-weight: 700; transition: color 0.3s ease;}
+.card-header small { color: #94a3b8; font-size: 0.85rem; display: block; margin-top: 4px; transition: color 0.3s ease;}
+
+.period-select { padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; color: #64748b; background: white; font-family: 'Inter'; font-size: 0.9rem; cursor: pointer; transition: all 0.3s ease;}
+
+.chart-wrapper { height: 280px; }
+.dues-card { display: flex; flex-direction: column; }
+.donut-wrapper { position: relative; height: 180px; display: flex; justify-content: center; margin-bottom: 20px; }
+.donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.donut-center strong { display: block; font-size: 1.6rem; color: #1e293b; font-weight: 700; line-height: 1; transition: color 0.3s ease;}
+.donut-center small { color: #94a3b8; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px; transition: color 0.3s ease;}
+
+.dues-progress-section { margin-top: auto; }
+.progress-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; color: #64748b; transition: color 0.3s ease;}
+.progress-header strong { color: #1e293b; transition: color 0.3s ease;}
+.dual-progress-bar { height: 8px; background: #f1f5f9; border-radius: 4px; margin-bottom: 12px; overflow: hidden; display: flex; transition: background-color 0.3s ease;}
+.received-bar { height: 100%; background: #1a73e8; }
+.pending-bar { height: 100%; background: #ef4444; }
+
+.dues-details-new { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; }
+.received-text { color: #16a34a; display: flex; align-items: center; transition: color 0.3s ease;}
+.received-text::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #1a73e8; border-radius: 50%; margin-right: 6px; }
+.pending-text { color: #ef4444; display: flex; align-items: center; transition: color 0.3s ease;}
+.pending-text::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; margin-right: 6px; }
+
+.view-all { color: #1a73e8; font-size: 0.9rem; text-decoration: none; font-weight: 600; cursor: pointer; }
+
+/* --- Lists --- */
+.maintenance-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #f1f5f9; transition: border-color 0.3s ease;}
+.maintenance-item:last-child { border-bottom: none; }
+.item-details { flex: 1; }
+.item-details strong { display: block; color: #1e293b; font-size: 0.95rem; margin-bottom: 4px; transition: color 0.3s ease;}
+.item-details small { color: #94a3b8; font-size: 0.85rem; transition: color 0.3s ease;}
+
+.icon-box { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.3s ease;}
+.icon-box.high { background: #fef2f2; color: #ef4444; }
+.icon-box.low { background: #eff6ff; color: #1a73e8; }
+.icon-box.medium { background: #fffbeb; color: #f59e0b; }
+
+.priority-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; transition: all 0.3s ease;}
+.priority-badge.high { background: #fef2f2; color: #ef4444; }
+.priority-badge.low { background: #eff6ff; color: #1a73e8; }
+.priority-badge.medium { background: #fffbeb; color: #d97706; }
+
+.meeting-item { display: flex; align-items: center; gap: 16px; padding: 16px; background: #f8fafc; border-radius: 12px; margin-bottom: 12px; border: 1px solid #f1f5f9; transition: all 0.3s ease;}
+.date-box { background: white; padding: 8px 14px; border-radius: 10px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: all 0.3s ease;}
+.date-box .month { display: block; font-size: 0.7rem; color: #64748b; font-weight: 700; text-transform: uppercase; transition: color 0.3s ease;}
+.date-box .day { display: block; font-size: 1.3rem; color: #1a73e8; font-weight: 700; }
+
+
+/* ========================================================
+   🌙 DARK MODE STYLES (TÜM SAYFALARI KAPSAYAN GÜNCEL HALİ)
+   ======================================================== */
+
+/* Genel Arka Plan ve Body */
+body.dark-mode,
+body.dark-mode .dashboard-layout,
+body.dark-mode .main-content {
+    background-color: #0b1120 !important;
+    color: #f8fafc !important;
+}
+
+/* Sidebar (Sol Menü) */
+body.dark-mode .sidebar {
+    background-color: #0f172a !important;
+    border-right-color: #1e293b !important;
+}
+
+/* YENİ EKLENEN DARK MODE: Welcome Banner */
+body.dark-mode .welcome-banner {
+    background: linear-gradient(135deg, rgba(26, 115, 232, 0.15) 0%, rgba(15, 23, 42, 1) 100%) !important;
+    border-color: #1e293b !important;
+    box-shadow: none !important;
+}
+
+body.dark-mode .welcome-text h2 {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .btn-quick {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .btn-quick:hover {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+    border-color: #1a73e8 !important;
+}
+
+/* YENİ EKLENEN DARK MODE: Timeline (Zaman Tüneli) */
+body.dark-mode .timeline-item:not(:last-child)::before {
+    background-color: #334155 !important;
+}
+
+body.dark-mode .timeline-dot {
+    box-shadow: 0 0 0 4px #0f172a !important;
+}
+
+
+/* --- TÜM BAŞLIKLAR VE GÜÇLÜ METİNLER --- */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+body.dark-mode strong,
+body.dark-mode .brand-text h3,
+body.dark-mode .top-header h2,
+body.dark-mode .section-title,
+body.dark-mode .stat-card h3,
+body.dark-mode .card-header h3,
+body.dark-mode .donut-center strong,
+body.dark-mode .item-details strong,
+body.dark-mode .user-info h4,
+body.dark-mode .notif-header strong,
+body.dark-mode .progress-header strong,
+body.dark-mode .res-page-header h2,
+body.dark-mode .right-card h4,
+body.dark-mode .big-number,
+body.dark-mode .modal-header h3,
+body.dark-mode .card-label-bold,
+body.dark-mode .insight-header,
+body.dark-mode .page-header h2,
+body.dark-mode .admin-page-header h2,
+body.dark-mode .calendar-header h2,
+body.dark-mode .settings-header h2 {
+    color: #f8fafc !important;
+}
+
+/* --- ALT METİNLER VE AÇIKLAMALAR --- */
+body.dark-mode p, body.dark-mode span, body.dark-mode small, body.dark-mode label,
+body.dark-mode .brand-text span,
+body.dark-mode .menu-item,
+body.dark-mode .trend.neutral,
+body.dark-mode .card-header small,
+body.dark-mode .item-details small,
+body.dark-mode .user-info span,
+body.dark-mode .notif-item p,
+body.dark-mode .date-box .month,
+body.dark-mode .res-table td,
+body.dark-mode .insight-card p,
+body.dark-mode .page-header p,
+body.dark-mode .admin-page-header p {
+    color: #94a3b8 !important;
+}
+
+/* Kartların içindeki büyük yazıları tekrar beyaza çekelim */
+body.dark-mode .stat-card h3, body.dark-mode .big-number { color: #f8fafc !important; }
+
+/* Sol Menü Hover ve Aktif */
+body.dark-mode .menu-item:hover, 
+body.dark-mode .menu-item.active {
+    background-color: #1e293b !important;
+    color: #3b82f6 !important;
+}
+
+/* --- YAZILARIN OKUNMASINI ENGELLEYEN ZEMİNLERİ ŞEFFAF YAP --- */
+body.dark-mode .resident-page,
+body.dark-mode .residents-layout-split,
+body.dark-mode .residents-left-panel,
+body.dark-mode .settings-page,
+body.dark-mode .meetings-container,
+body.dark-mode .finances-content,
+body.dark-mode .maintenance-admin-container {
+    background-color: transparent !important;
+}
+
+/* --- TÜM KARTLAR, PANELLER VE BEYAZ ALANLAR --- */
+body.dark-mode .stat-card, 
+body.dark-mode .chart-card, 
+body.dark-mode .list-card,
+body.dark-mode .notification-dropdown,
+body.dark-mode .res-filters,
+body.dark-mode .res-table-container,
+body.dark-mode .right-card,
+body.dark-mode .content-card,
+body.dark-mode .form-section,
+body.dark-mode .poll-card,
+body.dark-mode .analysis-panel,
+body.dark-mode .ticket-list-panel,
+body.dark-mode .ticket-detail-panel,
+body.dark-mode .calendar-section,
+body.dark-mode .events-sidebar .sidebar-card,
+body.dark-mode .settings-card,
+body.dark-mode .modal-content,
+body.dark-mode .photo-view,
+body.dark-mode .update-box,
+body.dark-mode .stat-box,
+body.dark-mode .voter-ledger,
+body.dark-mode .calendar-day,
+body.dark-mode .day-name,
+body.dark-mode .date-box {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Boş Takvim Hücreleri */
+body.dark-mode .calendar-day.empty {
+    background-color: #0b1120 !important;
+}
+
+/* Alt Header ve Tablo Üstleri */
+body.dark-mode .notif-header, 
+body.dark-mode .notif-footer,
+body.dark-mode .tabs-row,
+body.dark-mode .detail-header,
+body.dark-mode .calendar-header {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+/* Fix readability of "Mark all read" span in notification header in dark mode */
+body.dark-mode .notif-header span {
+    color: #3b82f6 !important; /* Lighter blue for dark mode */
+}
+
+/* --- LİSTE ELEMANLARI (Onaylar, Toplantılar, Bakımlar) --- */
+body.dark-mode .approval-item,
+body.dark-mode .approval-item-modal,
+body.dark-mode .meeting-item,
+body.dark-mode .upcoming-item,
+body.dark-mode .auto-card,
+body.dark-mode .voter-item,
+body.dark-mode .maintenance-item,
+body.dark-mode .no-photo,
+body.dark-mode .desc-text {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* --- TABLOLAR --- */
+body.dark-mode th,
+body.dark-mode .res-table th,
+body.dark-mode .custom-table th,
+body.dark-mode .ticket-table th {
+    background-color: #0f172a !important;
+    color: #cbd5e1 !important;
+    border-bottom-color: #334155 !important;
+}
+
+body.dark-mode td,
+body.dark-mode .res-table td,
+body.dark-mode .custom-table td,
+body.dark-mode .ticket-table td {
+    border-bottom-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode tr:hover,
+body.dark-mode .res-table tr:hover,
+body.dark-mode .custom-table tr:hover,
+body.dark-mode .ticket-table tr:hover {
+    background-color: #0f172a !important;
+}
+
+/* Seçili Tablo Satırı */
+body.dark-mode .res-table tr.selected,
+body.dark-mode .res-table tr.selected-row,
+body.dark-mode .ticket-table tr.selected-row {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* --- BUTONLAR VE TABLAR (Görünüm Filtreleri) --- */
+body.dark-mode .btn-outline,
+body.dark-mode .btn-filter,
+body.dark-mode .btn-today,
+body.dark-mode .view-toggle button {
+    background-color: transparent !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .btn-outline:hover,
+body.dark-mode .btn-filter:hover,
+body.dark-mode .btn-today:hover {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode .view-toggle button.active {
+    background-color: #3b82f6 !important;
+    color: #fff !important;
+    border-color: #3b82f6 !important;
+}
+
+body.dark-mode .res-tab,
+body.dark-mode .tab-btn,
+body.dark-mode .pill,
+body.dark-mode .tab-link {
+    color: #94a3b8 !important;
+    background-color: transparent !important;
+}
+
+body.dark-mode .res-tab.active,
+body.dark-mode .tab-btn.active,
+body.dark-mode .pill.active,
+body.dark-mode .tab-link.active {
+    color: #3b82f6 !important;
+    border-bottom-color: #3b82f6 !important;
+    background-color: transparent !important;
+}
+
+/* --- İKON BUTONLARI VE KULLANICI PROFİLİ --- */
+body.dark-mode .icon-btn, 
+body.dark-mode .icon-btn-small,
+body.dark-mode .user-profile,
+body.dark-mode .avatar-placeholder,
+body.dark-mode .nav-arrow {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .icon-btn:hover,
+body.dark-mode .user-profile:hover,
+body.dark-mode .nav-arrow:hover {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* Özel Renk İkon Arkaplanları */
+body.dark-mode .icon-bg.blue, body.dark-mode .icon-box.low { background-color: rgba(59, 130, 246, 0.2) !important; color: #60a5fa !important; }
+body.dark-mode .icon-bg.green { background-color: rgba(34, 197, 94, 0.2) !important; color: #4ade80 !important; }
+body.dark-mode .icon-bg.yellow, body.dark-mode .icon-box.medium { background-color: rgba(234, 179, 8, 0.2) !important; color: #facc15 !important; }
+body.dark-mode .icon-box.high { background-color: rgba(239, 68, 68, 0.2) !important; color: #f87171 !important; }
+
+/* MAVİ İNSIGHT KARTI */
+body.dark-mode .insight-card { background-color: rgba(56, 189, 248, 0.1) !important; border-color: #0369a1 !important; }
+body.dark-mode .insight-card p { color: #bae6fd !important; }
+
+/* Trend Renkleri ve Progress Barlar */
+body.dark-mode .trend.positive, body.dark-mode .received-text { color: #4ade80 !important; }
+body.dark-mode .trend.negative, body.dark-mode .pending-text { color: #f87171 !important; }
+body.dark-mode .dual-progress-bar, body.dark-mode .health-bar-bg, body.dark-mode .progress-bg { background-color: #334155 !important; }
+
+/* Menü Çizgileri ve Dropdownlar */
+body.dark-mode .dropdown-menu, body.dark-mode .dropdown-menu-ticket {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+
+/* ========================================================
+    SATIR İÇİ (INLINE) BEYAZ KUTU VE YAZI KESİN ÇÖZÜMÜ 
+   ======================================================== */
+
+/* SADECE AYARLAR SAYFASINDAKİ (Settings.jsx) INLINE KUTULARI EZER */
+body.dark-mode .settings-container div[style*="background-color"], 
+body.dark-mode .settings-container div[style*="backgroundColor"],
+body.dark-mode .settings-container div[style*="background"] {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+/* Ayarlar sayfasındaki INLINE yazıları (siyah kalanları) beyaza çevirir */
+body.dark-mode .settings-container strong[style],
+body.dark-mode .settings-container label[style],
+body.dark-mode .settings-container h4[style] {
+    color: #f8fafc !important;
+}
+
+/* Ayarlar sayfasındaki INLINE küçük/açıklama yazılarını açık gri yapar */
+body.dark-mode .settings-container small[style],
+body.dark-mode .settings-container p[style],
+body.dark-mode .settings-container span[style] {
+    color: #94a3b8 !important;
+}
+
+/* Ayarlar sayfasındaki kapalı (disabled) input kutularını karanlık yapar */
+body.dark-mode .settings-container input[style],
+body.dark-mode .settings-container select[style] {
+    background-color: #0f172a !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+/* --- INPUTLAR, ARAMA KUTULARI VE SELECT'LER (GENEL) --- */
+body.dark-mode .search-box,
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea,
+body.dark-mode .search-input {
+    background-color: #0f172a !important;
+    border: 1px solid #334155 !important;
+    color: #f8fafc !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #64748b !important;
+}
+
+body.dark-mode .search-box input,
+body.dark-mode .search-input input {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+body.dark-mode .settings-footer {
+    background-color: transparent !important;
+}

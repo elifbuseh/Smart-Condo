@@ -1,0 +1,162 @@
+/* src/Voting.css  */
+
+/* --- MENÜ STİLLERİ --- */
+.menu-container { position: relative; display: inline-block; }
+.dropdown-menu { position: absolute; top: 100%; right: 0; width: 160px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 50; padding: 6px; margin-top: 5px; }
+.dropdown-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: none; background: none; text-align: left; font-size: 0.85rem; color: #475569; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+.dropdown-item:hover { background-color: #f1f5f9; color: #1e293b; }
+.dropdown-item i { width: 16px; text-align: center; font-size: 0.9rem; }
+.dropdown-item.delete { color: #ef4444; }
+.dropdown-item.delete:hover { background-color: #fee2e2; }
+.dropdown-menu hr { border: none; border-top: 1px solid #e2e8f0; margin: 4px 0; }
+
+/* --- GENEL OYLAMA SAYFASI --- */
+.voting-container { 
+    height: calc(100vh - 120px); 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+}
+
+.voting-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-shrink: 0; }
+.voting-header h2 { margin: 0; color: #1e293b; font-size: 1.8rem; font-weight: 700; }
+.voting-header p { margin: 5px 0 0; color: #64748b; }
+
+.filter-pills { display: flex; gap: 10px; margin-bottom: 20px; flex-shrink: 0; }
+.pill { background: white; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #64748b; cursor: pointer; transition: all 0.2s; }
+.pill:hover { background-color: #f8fafc; }
+.pill.active { background: #1e293b; color: white; border-color: #1e293b; }
+
+/* --- İKİYE BÖLÜNMÜŞ İÇERİK ALANI --- */
+.voting-grid { 
+    display: flex; 
+    gap: 24px; 
+    flex: 1; 
+    min-height: 0; 
+    padding-bottom: 10px; 
+}
+
+/* SOL: Anket Kartları Listesi */
+.polls-list { 
+    flex: 2; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    gap: 20px; 
+    align-content: start; 
+    overflow-y: auto; 
+    padding-right: 10px; 
+}
+
+.polls-list::-webkit-scrollbar { width: 6px; }
+.polls-list::-webkit-scrollbar-track { background: transparent; }
+.polls-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Anket Kartı İçeriği */
+.poll-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; cursor: pointer; transition: all 0.2s; border-left: 4px solid transparent; }
+.poll-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.poll-card.selected { border-color: #1a73e8; border-left-color: #1a73e8; background-color: #f8fafc; }
+.poll-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.status-badge { font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 4px; display: flex; align-items: center; gap: 6px; }
+.status-badge.active { background: #dcfce7; color: #16a34a; }
+.status-badge.closed { background: #f1f5f9; color: #64748b; }
+.status-badge.draft { background: #f3f4f6; color: #4b5563; border: 1px solid #e5e7eb; }
+.status-badge .dot { width: 6px; height: 6px; background: #16a34a; border-radius: 50%; }
+.poll-date { font-size: 0.75rem; color: #94a3b8; }
+.poll-card h3 { margin: 0 0 8px 0; font-size: 1.1rem; color: #1e293b; }
+.poll-card p { font-size: 0.85rem; color: #64748b; line-height: 1.4; margin-bottom: 20px; }
+.participation-bar { margin-bottom: 10px; }
+.bar-labels { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px; }
+.bar-labels strong { color: #1a73e8; }
+.progress-bg { height: 6px; background: #f1f5f9; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+.progress-fill { height: 100%; border-radius: 3px; }
+.quorum-text { font-size: 0.7rem; color: #cbd5e1; font-style: italic; }
+.poll-result { margin-top: 15px; padding-top: 15px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; }
+.poll-card.dashed { border: 2px dashed #e2e8f0; background: transparent; display: flex; align-items: center; justify-content: center; min-height: 200px; }
+.poll-card.dashed:hover { border-color: #1a73e8; }
+.add-content { text-align: center; color: #94a3b8; }
+.plus-circle { width: 40px; height: 40px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.2rem; }
+
+/* --- SAĞ: ANALİZ PANELİ  --- */
+.analysis-panel { 
+    flex: 1; 
+    background: white; 
+    border-radius: 16px; 
+    padding: 24px; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+    display: flex;
+    flex-direction: column;
+    /* Panelin içeriği çok uzarsa panelin KENDİSİ kaydırılabilir olur! */
+    overflow-y: auto; 
+    padding-right: 15px;
+}
+
+/* Sağ Panel İçin Şık Kaydırma Çubuğu */
+.analysis-panel::-webkit-scrollbar { width: 6px; }
+.analysis-panel::-webkit-scrollbar-track { background: transparent; }
+.analysis-panel::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+.analysis-panel.empty { display: flex; align-items: center; justify-content: center; color: #94a3b8; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-shrink: 0; }
+.panel-header h3 { margin: 0; font-size: 1.2rem; color: #1e293b; }
+.more-dots { border: none; background: none; color: #94a3b8; cursor: pointer; }
+
+.selected-poll-info { flex-shrink: 0; }
+.selected-poll-info small { color: #1a73e8; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; }
+.selected-poll-info h4 { margin: 4px 0 20px 0; font-size: 1rem; color: #1e293b; }
+
+/* Grafik ve İstatistikler */
+.chart-container { display: flex; justify-content: center; margin-bottom: 24px; flex-shrink: 0; }
+.chart-wrapper-vote { position: relative; width: 160px; height: 160px; }
+.chart-center-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.chart-center-text strong { display: block; font-size: 1.6rem; color: #1e293b; line-height: 1; }
+.chart-center-text small { font-size: 0.6rem; color: #64748b; font-weight: 700; }
+
+.vote-stats { display: flex; gap: 12px; margin-bottom: 20px; flex-shrink: 0; }
+.stat-box { flex: 1; background: #f8fafc; padding: 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+.stat-box .dot { width: 8px; height: 8px; border-radius: 50%; }
+.stat-box.yes .dot { background: #1a73e8; }
+.stat-box.no .dot { background: #ef4444; }
+.stat-box strong { display: block; font-size: 0.8rem; }
+.stat-box span { font-size: 0.9rem; font-weight: 700; color: #1e293b; }
+
+/* --- OY VERENLER LİSTESİ --- */
+.voter-ledger { 
+    margin-top: 10px; 
+    border-top: 1px solid #f1f5f9; 
+    padding-top: 15px; 
+    display: flex; 
+    flex-direction: column; 
+    flex-shrink: 0; /* Daralmasını engellendi, panelin kendi scrollunu kullanacak */
+}
+
+.ledger-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.95rem; color: #1e293b; }
+.live-badge { font-size: 0.7rem; color: #16a34a; font-weight: 600; background: #f0fdf4; padding: 4px 8px; border-radius: 6px; }
+
+.voter-list { 
+    display: flex; 
+    flex-direction: column; 
+}
+
+/* Liste Elemanları */
+.voter-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-bottom: 1px solid #f1f5f9; transition: background 0.2s; }
+.voter-item:last-child { border-bottom: none; }
+.voter-item:hover { background-color: #f8fafc; border-radius: 8px; border-bottom-color: transparent; }
+.voter-id { background: transparent; color: #64748b; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; }
+.voter-name { flex: 1; font-size: 0.85rem; color: #1e293b; }
+.voter-name small { display: block; color: #94a3b8; font-size: 0.7rem; margin-top: 2px; }
+.voted-tag { font-size: 0.65rem; font-weight: 800; color: #1a73e8; background: #eff6ff; padding: 4px 8px; border-radius: 6px; }
+
+/* --- MODAL STİLLERİ --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 12px; width: 500px; max-width: 90%; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h3 { margin: 0; font-size: 1.3rem; }
+.close-icon { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b; }
+.modal-form .form-group { margin-bottom: 16px; }
+.modal-form label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+.modal-form input, .modal-form textarea { width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-family: 'Inter'; font-size: 0.95rem; }
+.form-row { display: flex; gap: 16px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.btn-cancel { background: #f1f5f9; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-save { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+.btn-save:hover { background: #1557b0; }

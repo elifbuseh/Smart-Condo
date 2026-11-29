@@ -1,0 +1,17 @@
+syntax: glob
+
+# Node modüllerini yoksay
+node_modules/
+*/node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Çevresel değişkenleri ve logları yoksay
+.env
+*/.env
+npm-debug.log
+yarn-error.log
+
+# Build klasörlerini yoksay
+dist/
+build/
