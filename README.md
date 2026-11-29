@@ -143,6 +143,37 @@ The frontend development server will display its local URL in the terminal.
 - Mobile application support.
 - Automated testing and expanded test coverage.
 
+
+  
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/Ekran%20görüntüsü%202026-11-29%20203453.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/IMG-20260601-WA0010.jpg)
+
+### Financial Management
+![Financial Management](screenshots/IMG-20260601-WA0013.jpg)
+
+![Financial Overview](screenshots/IMG-20260601-WA0016.jpg)
+
+### Voting Management
+![Voting Management](screenshots/IMG-20260601-WA0009.jpg)
+
+### Maintenance Management
+![Maintenance Management](screenshots/IMG-20260601-WA0011.jpg)
+
+### Meeting Management
+![Meeting Management](screenshots/IMG-20260601-WA0014.jpg)
+
+### Resident Management
+![Resident Management](screenshots/IMG-20260601-WA0015.jpg)
+
+### Admin Settings
+![Admin Settings](screenshots/IMG-20260601-WA0012.jpg)
+
+
 ## Author
 
 **Elif Buse Holozlu**
