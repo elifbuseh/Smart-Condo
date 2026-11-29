@@ -147,6 +147,6 @@ The frontend development server will display its local URL in the terminal.
 
 **Elif Buse Holozlu**
 
-Software / Computer Engineering Graduate
+Junior Full-Stack Developer
 
 - GitHub: [@elifbuseh](https://github.com/elifbuseh)
